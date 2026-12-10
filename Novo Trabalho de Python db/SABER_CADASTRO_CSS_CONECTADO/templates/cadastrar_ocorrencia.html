@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Nova Ocorrência{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Registrar nova ocorrência</h2>
+
+    <form action="{{ url_for('cadastrar_ocorrencia') }}" method="POST">
+
+        <label for="turma">Turma</label>
+        <select id="turma" name="turma" required>
+            <option value="">Selecione a turma...</option>
+            {% for t in turmas %}
+                <option value="{{ t[0] }}">{{ t[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="matricula">Aluno</label>
+        <select id="matricula" name="matricula" required>
+            <option value="">Selecione o aluno...</option>
+        </select>
+
+        <label for="materia_id">Matéria (Opcional)</label>
+        <select id="materia_id" name="materia_id">
+            <option value="">Geral / Intervalo / Nenhuma</option>
+            {% for m in materias %}
+                <option value="{{ m[0] }}">{{ m[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="tipo_id">Tipo de ocorrência</label>
+        <select id="tipo_id" name="tipo_id" required>
+            <option value="">Selecione o tipo...</option>
+            {% for tp in tipos %}
+                <option value="{{ tp[0] }}">{{ tp[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="gravidade">Gravidade</label>
+        <select id="gravidade" name="gravidade" required>
+            <option value="Leve">Leve</option>
+            <option value="Media">Média</option>
+            <option value="Grave">Grave</option>
+        </select>
+
+        <label for="data_ocorrencia">Data</label>
+        <input type="date" id="data_ocorrencia" name="data_ocorrencia" required>
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="Aberta" selected>Aberta</option>
+            <option value="Resolvida">Resolvida</option>
+        </select>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" required></textarea>
+
+        <button type="submit">Salvar ocorrência</button>
+    </form>
+</div>
+
+<script>
+async function carregarAlunos(turmaId) {
+    const select = document.getElementById("matricula");
+    select.innerHTML = '<option value="">Carregando...</option>';
+    const resp = await fetch(`/api/alunos?turma=${turmaId}`);
+    const alunos = await resp.json();
+    select.innerHTML = '<option value="">Selecione o aluno...</option>';
+    alunos.forEach(a => {
+        const opt = document.createElement("option");
+        opt.value = a.matricula;
+        opt.textContent = `${a.nome} ${a.sobrenome}`;
+        select.appendChild(opt);
+    });
+}
+
+document.getElementById("turma").addEventListener("change", (e) => {
+    if (e.target.value) carregarAlunos(e.target.value);
+    else document.getElementById("matricula").innerHTML =
+        '<option value="">Selecione o aluno...</option>';
+});
+</script>
+{% endblock %}

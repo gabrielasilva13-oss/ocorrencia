@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Matérias{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Matérias Cadastradas</h2>
+
+    <a class="btn" href="{{ url_for('cadastrar_materia') }}">+ Nova Matéria</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome da Matéria</th>
+                <th>Professor(a)</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in materias %}
+            <tr>
+                <td>{{ m[0] }}</td>
+                <td>{{ m[1] }}</td>
+                <!-- Se o professor for nulo, mostra "Sem professor" -->
+                <td>{{ m[2] if m[2] else 'Sem professor' }}</td>
+                <td class="acoes">
+                    <a class="excluir"
+                       href="{{ url_for('excluir_materia', id=m[0]) }}"
+                       onclick="return confirm('Excluir a matéria {{ m[1] }}?')">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    Nenhuma matéria cadastrada ainda.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

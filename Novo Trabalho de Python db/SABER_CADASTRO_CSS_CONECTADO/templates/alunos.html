@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Alunos{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Alunos cadastrados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Matrícula</th><th>Nome</th><th>Sobrenome</th>
+                <th>Sexo</th><th>E-mail</th><th>Turma</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in alunos %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+                <td>{{ a[4] }}</td>
+                <td>{{ a[5] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center;">Nenhum aluno cadastrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

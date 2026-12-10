@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Turmas{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Turmas cadastradas</h2>
+
+    <a class="btn" href="{{ url_for('cadastrar_turma') }}">+ Nova turma</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Descrição</th>
+                <th>Total de alunos</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in turmas %}
+            <tr>
+                <td>{{ t[0] }}</td>
+                <td>{{ t[1] }}</td>
+                <td>{{ t[2] }}</td>
+                <td class="acoes">
+                    <a class="excluir"
+                       href="{{ url_for('excluir_turma', id=t[0]) }}"
+                       onclick="return confirm('Excluir a turma {{ t[1] }}?')">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    Nenhuma turma cadastrada ainda.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

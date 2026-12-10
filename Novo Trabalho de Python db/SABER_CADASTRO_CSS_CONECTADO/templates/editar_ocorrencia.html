@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Editar Ocorrência{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Editar ocorrência #{{ ocorrencia[0] }}</h2>
+
+    <form method="POST">
+        <label>Matrícula do aluno</label>
+        <input type="number" name="matricula" value="{{ ocorrencia[1] }}" required>
+
+        <label>Tipo</label>
+        <select name="tipo_id" required>
+            {% for tp in tipos %}
+                <option value="{{ tp[0] }}" {% if tp[0] == ocorrencia[2] %}selected{% endif %}>
+                    {{ tp[1] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Gravidade</label>
+        <select name="gravidade" required>
+            {% for g in ['Leve','Media','Grave'] %}
+                <option value="{{ g }}" {% if g == ocorrencia[3] %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Data</label>
+        <input type="date" name="data_ocorrencia" value="{{ ocorrencia[5] }}" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            {% for s in ['Aberta','Resolvida'] %}
+                <option value="{{ s }}" {% if s == ocorrencia[6] %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Descrição</label>
+        <textarea name="descricao" required>{{ ocorrencia[4] }}</textarea>
+
+        <button type="submit">Salvar alterações</button>
+        <a class="btn btn-secundario" href="{{ url_for('ocorrencias') }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

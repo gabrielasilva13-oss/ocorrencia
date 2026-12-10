@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Nova Matéria{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Cadastrar Matéria</h2>
+
+    <form action="{{ url_for('cadastrar_materia') }}" method="POST">
+        
+        <label for="nome">Nome da Matéria</label>
+        <input type="text" id="nome" name="nome" 
+               placeholder="Ex.: Matemática, Português, História..." 
+               maxlength="80" required>
+
+        <label for="professor_id">Professor(a) Responsável</label>
+        <select id="professor_id" name="professor_id">
+            <option value="">Nenhum / A definir</option>
+            {% for p in professores %}
+                <option value="{{ p[0] }}">{{ p[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Salvar Matéria</button>
+        <a class="btn btn-secundario" href="{{ url_for('materias') }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Ocorrências{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Ocorrências registradas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Aluno</th>
+                <th>Turma</th>
+                <th>Tipo</th>
+                <th>Matéria</th>
+                <th>Gravidade</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in ocorrencias %}
+            <tr>
+                <td>{{ o[0] }}</td>
+                <td>{{ o[2] }}</td>
+                <td>{{ o[3] }}</td>
+                <td>{{ o[4] }}</td>
+                <!-- Mostra a matéria ou "Geral" se estiver nula -->
+                <td>{{ o[5] if o[5] else 'Geral' }}</td>
+                <!-- Os índices abaixo avançaram 1 posição por causa da matéria -->
+                <td><span class="badge {{ o[6]|lower }}">{{ o[6] }}</span></td>
+                <td>{{ o[8] }}</td>
+                <td><span class="badge {{ o[9]|lower }}">{{ o[9] }}</span></td>
+                <td class="acoes">
+                    <a class="editar"  href="{{ url_for('editar_ocorrencia', id=o[0]) }}">Editar</a>
+                    <a class="excluir" href="{{ url_for('excluir_ocorrencia', id=o[0]) }}"
+                       onclick="return confirm('Excluir esta ocorrência?')">Excluir</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" style="text-align:center;">Nenhuma ocorrência cadastrada.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Bem-vindo</h2>
+    <p>Use o menu superior para registrar e consultar ocorrências escolares.</p>
+    <a class="btn" href="{{ url_for('cadastrar_ocorrencia') }}">Registrar nova ocorrência</a>
+    <a class="btn btn-secundario" href="{{ url_for('ocorrencias') }}">Ver todas</a>
+</div>
+{% endblock %}

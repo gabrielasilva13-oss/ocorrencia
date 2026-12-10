@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Nova Turma{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Cadastrar turma</h2>
+
+    <form action="{{ url_for('cadastrar_turma') }}" method="POST">
+        <label for="descricao">Descrição da turma</label>
+        <input type="text" id="descricao" name="descricao"
+               placeholder="Ex.: 1º INF, 2º INF, 3º INF"
+               maxlength="50" required>
+
+        <button type="submit">Salvar turma</button>
+        <a class="btn btn-secundario" href="{{ url_for('turmas') }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

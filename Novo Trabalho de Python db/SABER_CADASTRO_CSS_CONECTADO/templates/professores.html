@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Professores{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Professores Cadastrados</h2>
+
+    <a class="btn" href="{{ url_for('cadastrar_professor') }}">+ Novo Professor</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome do Professor</th>
+                <th>Matérias Vinculadas</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in professores %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <!-- p[2] é o total de matérias que o professor leciona -->
+                <td>{{ p[2] }}</td>
+                <td class="acoes">
+                    <a class="excluir"
+                       href="{{ url_for('excluir_professor', id=p[0]) }}"
+                       onclick="return confirm('Excluir o professor {{ p[1] }}?')">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    Nenhum professor cadastrado ainda.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

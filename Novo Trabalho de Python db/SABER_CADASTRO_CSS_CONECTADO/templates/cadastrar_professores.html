@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Novo Professor{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Cadastrar Professor</h2>
+
+    <form action="{{ url_for('cadastrar_professor') }}" method="POST">
+        
+        <label for="descricao">Nome Completo</label>
+        <input type="text" id="descricao" name="descricao" 
+               placeholder="Ex.: João da Silva" 
+               maxlength="50" required>
+
+        <button type="submit">Salvar Professor</button>
+        <a class="btn btn-secundario" href="{{ url_for('professores') }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
